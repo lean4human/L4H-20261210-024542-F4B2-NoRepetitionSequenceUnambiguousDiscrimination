@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 3$, $2\\le k\\le N$, and let $s\\in(0,1)$ be real. Take unit vectors $\\psi_1,\\ldots,\\psi_N\\in\\mathbb C^N$ with $\\langle\\psi_i,\\psi_j\\rangle=s$ whenever $i\\ne j$.",
+      "id": "parameters-and-states",
+      "lean_fragment": "  ∀ (N k : ℕ), 3 ≤ N → 2 ≤ k → k ≤ N →\n  ∀ s : ℝ, 0 < s → s < 1 →\n  ∀ ψ : Fin N → Fin N → ℂ, IsEquiangular ψ s →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each ordered $k$-tuple $x=(x_1,\\ldots,x_k)$ of distinct labels, set $\\phi_x=\\psi_{x_1}\\otimes\\cdots\\otimes\\psi_{x_k}$. The ensemble $\\mathcal E_{N,k}$ assigns these tuples equal prior probabilities. Party $j$ receives the $j$th subsystem.",
+      "id": "ordered-uniform-ensemble",
+      "lean_fragment": "noncomputable def NoRepetitionSequenceUnambiguousDiscrimination.productState\n    {N k : ℕ} (ψ : Fin N → Fin N → ℂ) (x : Label N k) (a : Fin k → Fin N) : ℂ :=\n  ∏ j, ψ (x.val j) (a j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An unambiguous measurement has positive semidefinite effects $E_x$ for the conclusive outputs and $E_0$ for the inconclusive output, all summing to the identity. For different tuples $x$ and $y$, the probability $\\langle\\phi_y,E_x\\phi_y\\rangle$ of reporting $x$ on input $y$ is zero.",
+      "id": "global-unambiguous-povm",
+      "lean_fragment": "  (∀ x, (E x).PosSemidef) ∧ E₀.PosSemidef ∧\n  (∑ x, E x) + E₀ = 1 ∧\n  ∀ x y, y ≠ x → star (φ y) ⬝ᵥ (E x *ᵥ φ y) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its success probability is the uniform average of $\\langle\\phi_x,E_x\\phi_x\\rangle$ over all $x$.",
+      "id": "uniform-success-objective",
+      "lean_fragment": "noncomputable def NoRepetitionSequenceUnambiguousDiscrimination.averageSuccess {N k : ℕ}\n    (φ : Label N k → (Fin k → Fin N) → ℂ)\n    (E : Label N k → Matrix (Fin k → Fin N) (Fin k → Fin N) ℂ) : ℝ :=\n  Finset.univ.expect (fun x => (star (φ x) ⬝ᵥ (E x *ᵥ φ x)).re)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nv(N,k,s)=\n\\begin{cases}\n(1-s)^k, & k<N,\\\\\n(1-s)^{N-1}\\bigl(1+(N-1)s\\bigr), & k=N.\n\\end{cases}\n$$",
+      "id": "piecewise-optimal-value",
+      "lean_fragment": "noncomputable def NoRepetitionSequenceUnambiguousDiscrimination.value (N k : ℕ) (s : ℝ) : ℝ :=\n  if k < N then (1 - s) ^ k else (1 - s) ^ (N - 1) * (1 + (N - 1 : ℕ) * s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Specifically, show that every unambiguous joint measurement has average success at most $v(N,k,s)$",
+      "id": "joint-upper-bound",
+      "lean_fragment": "    (∀ E E₀, IsUnambiguousMeasurement (productState (k := k) ψ) E E₀ →\n      averageSuccess (productState (k := k) ψ) E ≤ value N k s) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that the value is attained by applying the same local positive operator-valued measure (POVM) at each position and combining the outcomes with a deterministic classical rule. The local POVM has an outcome for each label and an inconclusive outcome. The rule returns a tuple of distinct labels or an inconclusive output.",
+      "id": "local-attainment",
+      "lean_fragment": "    ∃ F d E E₀, IsProductProtocol (k := k) F d E E₀ ∧\n      IsUnambiguousMeasurement (productState (k := k) ψ) E E₀ ∧\n      averageSuccess (productState (k := k) ψ) E = value N k s",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-26cb6ca9ad3062f940634463c43330e62e373491",
+  "reading": {
+    "en": {
+      "contribution": "The formal target gives a bound for every unambiguous joint POVM and an attaining witness using the same local POVM at each position and deterministic processing of the outcomes. This witness can be implemented by LOCC.",
+      "credit": "Shayeef Murshid, Tathagata Gupta, Vincent Russo, and Somshubhro Bandyopadhyay state Equations (49)–(50) of Conjecture 14 in arXiv:2506.20560v3. The earlier restricted collective-measurement question is due to Gupta, Murshid, and Bandyopadhyay. The source proves the bipartite case. The fixed TrureTuring result proves the general bound and product attainment.",
+      "motivation": "Distinct labels correlate the local inputs. The conjecture asks whether unrestricted joint measurements improve the chance of identifying the sequence with zero error and gives the proposed exact success probability.",
+      "statement": "Let $N\\ge 3$, $2\\le k\\le N$, and let $s\\in(0,1)$ be real. Take unit vectors $\\psi_1,\\ldots,\\psi_N\\in\\mathbb C^N$ with $\\langle\\psi_i,\\psi_j\\rangle=s$ whenever $i\\ne j$. For each ordered $k$-tuple $x=(x_1,\\ldots,x_k)$ of distinct labels, set $\\phi_x=\\psi_{x_1}\\otimes\\cdots\\otimes\\psi_{x_k}$. The ensemble $\\mathcal E_{N,k}$ assigns these tuples equal prior probabilities. Party $j$ receives the $j$th subsystem.\n\nAn unambiguous measurement has positive semidefinite effects $E_x$ for the conclusive outputs and $E_0$ for the inconclusive output, all summing to the identity. For different tuples $x$ and $y$, the probability $\\langle\\phi_y,E_x\\phi_y\\rangle$ of reporting $x$ on input $y$ is zero. Its success probability is the uniform average of $\\langle\\phi_x,E_x\\phi_x\\rangle$ over all $x$.\n\nShow that the optimal unambiguous success probability is the same for unrestricted joint measurements and for measurements implementable by local operations and classical communication (LOCC), with value\n\n$$\nv(N,k,s)=\n\\begin{cases}\n(1-s)^k, & k<N,\\\\\n(1-s)^{N-1}\\bigl(1+(N-1)s\\bigr), & k=N.\n\\end{cases}\n$$\n\nSpecifically, show that every unambiguous joint measurement has average success at most $v(N,k,s)$ and that the value is attained by applying the same local positive operator-valued measure (POVM) at each position and combining the outcomes with a deterministic classical rule. The local POVM has an outcome for each label and an inconclusive outcome. The rule returns a tuple of distinct labels or an inconclusive output.",
+      "title": "Optimal unambiguous discrimination of quantum state sequences without repetition (Conjecture 14)"
+    },
+    "zh": {
+      "contribution": "形式化目标给出任意无歧义联合测量的成功概率上界，并要求各位置采用同一个局部 POVM，再经确定性经典处理达到上界。这个见证可由局部操作和经典通信实现。",
+      "credit": "Shayeef Murshid、Tathagata Gupta、Vincent Russo 和 Somshubhro Bandyopadhyay 在 arXiv:2506.20560v3 的猜想 14 式 (49)–(50) 提出这两条。Gupta、Murshid 和 Bandyopadhyay 先前在部分序列范围提出联合测量优势问题。2026 年原文证明了二方特例，固定的 TrureTuring 定理证明了通用上界和乘积协议取等。",
+      "motivation": "标签互异使各位置的局部标签相关。猜想询问允许不确定结果但禁止错误结果时，联合测量是否能提高识别整个序列的成功概率，并给出预期的精确最优值。",
+      "statement": "设 $N\\ge 3$、$2\\le k\\le N$，且 $s\\in(0,1)$ 为实数。取单位向量 $\\psi_1,\\ldots,\\psi_N\\in\\mathbb C^N$，使得 $i\\ne j$ 时 $\\langle\\psi_i,\\psi_j\\rangle=s$。对每个标签互异的有序 $k$ 元组 $x=(x_1,\\ldots,x_k)$，令 $\\phi_x=\\psi_{x_1}\\otimes\\cdots\\otimes\\psi_{x_k}$。态系综 $\\mathcal E_{N,k}$ 对所有这些元组赋予相同的先验概率。第 $j$ 方持有第 $j$ 个子系统。\n\n无歧义测量由对应各个确定输出的半正定效应算子 $E_x$ 和对应不确定输出的半正定效应算子 $E_0$ 组成，所有算子之和为恒等算子。若元组 $x$ 与 $y$ 不同，则输入 $y$ 时报告 $x$ 的概率 $\\langle\\phi_y,E_x\\phi_y\\rangle$ 为零。测量的成功概率是 $\\langle\\phi_x,E_x\\phi_x\\rangle$ 对所有 $x$ 的均匀平均。\n\n证明在无歧义判别中，不受限制的联合测量与局部操作和经典通信（LOCC）可实施的测量所能达到的最优成功概率均为\n\n$$\nv(N,k,s)=\n\\begin{cases}\n(1-s)^k, & k<N,\\\\\n(1-s)^{N-1}\\bigl(1+(N-1)s\\bigr), & k=N.\n\\end{cases}\n$$\n\n具体地，证明每个无歧义联合测量的平均成功概率至多为 $v(N,k,s)$，并证明在各位置施行同一个局部正算子值测度（POVM），再用确定性的经典规则处理测量结果，可以达到该值。该局部测量对每个标签各有一个结果，另有一个不确定结果。经典规则输出一个标签互异的元组或不确定结果。",
+      "title": "无重复量子态序列的最优无歧义判别（猜想 14）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-024542-F4B2-NoRepetitionSequenceUnambiguousDiscrimination",
+  "review_scope": {
+    "boundary_cases": "The lower limits N = 3 and k = 2 are included. At k = N the witness is a full-permutation protocol and uses the second branch of Equation (50). The domain uses strict overlap bounds.",
+    "correspondence": {
+      "conclusion": "A universal upper bound on unambiguous joint success and an unambiguous product witness attaining the bound give both optimal values and their equality.",
+      "correspondence": "Deterministic processing of the same local POVM outcomes is an LOCC implementation of the induced effects. Every such protocol is an allowed joint measurement, so the joint upper bound and local witness prove the source equality.",
+      "definitions": "Equations (39)–(41) give the unit equal-overlap states, all ordered distinct-label tensor products and the uniform prior. Equations (26)–(28) give zero-error POVM feasibility and the success objective.",
+      "hypotheses": "The target requires natural numbers N ≥ 3 and 2 ≤ k ≤ N, a real overlap 0 < s < 1, normalized local vectors in complex dimension N and one common off-diagonal inner product.",
+      "reviewer": "site-review-gB_8XZF0urQztTxfcLnh-QdLONeE7EGEexAhy1vH1Hs",
+      "scope": "The frozen target covers only the unambiguous part of Conjecture 14 and states an explicit attaining protocol. The minimum-error inequality in Equation (48) is a separate clause.",
+      "source_statement": "The frozen statement records the unambiguous equality and the exact success value of Conjecture 14, Equations (49)–(50) on printed page 15."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite expectations, matrices and positivity. The source correspondence uses Equations (26)–(28), (39)–(41) and (49)–(50), and the product protocol interpretation from the local measurements discussed in §5.2 and §6.",
+    "domains": "Fin k and Fin N index the ordered positions and local labels. Fin k → Fin N indexes the tensor coordinate basis, and injective functions index hypotheses and conclusive outputs.",
+    "nonvacuity": "The Gram matrix is positive definite for 0 < s < 1 and realizes the local vectors. The bound k ≤ N makes the label set nonempty. The identity as the inconclusive effect provides a feasible joint measurement.",
+    "preparer": "site-publication-26cb6ca9ad3062f940634463c43330e62e373491",
+    "reviewer": "site-review-gB_8XZF0urQztTxfcLnh-QdLONeE7EGEexAhy1vH1Hs",
+    "source_sha256": "431f11fc582c67f8f032cb02de8c8e1c785663ce6fb670ac3c8a5a62c07e2f0a",
+    "target_digest": "b1436f324b61f207510b074ceb6acf3080bfb7f000b77b6e455048db4d88cbd2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shayeef Murshid",
+      "Tathagata Gupta",
+      "Vincent Russo",
+      "Somshubhro Bandyopadhyay"
+    ],
+    "locator": "§5.3, Conjecture 14, equations (49)–(50), printed p. 15. The equality of local and global optima for unambiguous discrimination and the two-branch formula for their value.",
+    "path": "README.md",
+    "prior_credit": "Gupta, Murshid, and Bandyopadhyay asked about the advantage of collective unambiguous measurements in the no-repetition setting in arXiv:2402.06365v2. Murshid, Gupta, Russo, and Bandyopadhyay prove the (N,k) = (3,2) case in Lemma 12 and Theorem 13, and §5.2 reports numerical spectra for three further cases and describes local attainment for full permutations. TrureTuring contributors prove the general joint upper bound and product-protocol attainment in the fixed Lean declaration cited below.",
+    "revision": "26cb6ca9ad3062f940634463c43330e62e373491",
+    "sha256": "431f11fc582c67f8f032cb02de8c8e1c785663ce6fb670ac3c8a5a62c07e2f0a"
+  },
+  "source_digest": "431f11fc582c67f8f032cb02de8c8e1c785663ce6fb670ac3c8a5a62c07e2f0a",
+  "sources": {
+    "README.md": {
+      "sha256": "431f11fc582c67f8f032cb02de8c8e1c785663ce6fb670ac3c8a5a62c07e2f0a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder Matrix MatrixOrder\nopen Matrix\n\n/-- Ordered tuples with no repeated label. -/\nabbrev NoRepetitionSequenceUnambiguousDiscrimination.Label (N k : ℕ) :=\n  {x : Fin k → Fin N // Function.Injective x}\n\nopen NoRepetitionSequenceUnambiguousDiscrimination (Label)\n\n/-- Unit vectors with a common real inner product on distinct labels. -/\ndef NoRepetitionSequenceUnambiguousDiscrimination.IsEquiangular\n    {N : ℕ} (ψ : Fin N → Fin N → ℂ) (s : ℝ) : Prop :=\n  (∀ i, star (ψ i) ⬝ᵥ ψ i = 1) ∧\n  ∀ i j, i ≠ j → star (ψ i) ⬝ᵥ ψ j = (s : ℂ)\n\n/-- The product state in the tensor product coordinate basis. -/\nnoncomputable def NoRepetitionSequenceUnambiguousDiscrimination.productState\n    {N k : ℕ} (ψ : Fin N → Fin N → ℂ) (x : Label N k) (a : Fin k → Fin N) : ℂ :=\n  ∏ j, ψ (x.val j) (a j)\n\n/-- The conclusive and inconclusive effects form a POVM with zero wrong-label probability. -/\ndef NoRepetitionSequenceUnambiguousDiscrimination.IsUnambiguousMeasurement {N k : ℕ}\n    (φ : Label N k → (Fin k → Fin N) → ℂ)\n    (E : Label N k → Matrix (Fin k → Fin N) (Fin k → Fin N) ℂ)\n    (E₀ : Matrix (Fin k → Fin N) (Fin k → Fin N) ℂ) : Prop :=\n  (∀ x, (E x).PosSemidef) ∧ E₀.PosSemidef ∧\n  (∑ x, E x) + E₀ = 1 ∧\n  ∀ x y, y ≠ x → star (φ y) ⬝ᵥ (E x *ᵥ φ y) = 0\n\n/-- The uniform average of the conclusive correct readouts. -/\nnoncomputable def NoRepetitionSequenceUnambiguousDiscrimination.averageSuccess {N k : ℕ}\n    (φ : Label N k → (Fin k → Fin N) → ℂ)\n    (E : Label N k → Matrix (Fin k → Fin N) (Fin k → Fin N) ℂ) : ℝ :=\n  Finset.univ.expect (fun x => (star (φ x) ⬝ᵥ (E x *ᵥ φ x)).re)\n\n/-- Sum the product effects whose local outcomes are assigned to the given output. -/\nnoncomputable def NoRepetitionSequenceUnambiguousDiscrimination.inducedEffect {N k : ℕ}\n    (F : Option (Fin N) → Matrix (Fin N) (Fin N) ℂ)\n    (d : (Fin k → Option (Fin N)) → Option (Label N k))\n    (z : Option (Label N k)) : Matrix (Fin k → Fin N) (Fin k → Fin N) ℂ :=\n  ∑ o, if d o = z then\n    ((fun a b => ∏ j, F (o j) (a j) (b j)) :\n      Matrix (Fin k → Fin N) (Fin k → Fin N) ℂ)\n  else 0\n\nopen NoRepetitionSequenceUnambiguousDiscrimination (inducedEffect)\n\n/-- Apply the same local POVM at each position and process the outcomes classically. -/\ndef NoRepetitionSequenceUnambiguousDiscrimination.IsProductProtocol {N k : ℕ}\n    (F : Option (Fin N) → Matrix (Fin N) (Fin N) ℂ)\n    (d : (Fin k → Option (Fin N)) → Option (Label N k))\n    (E : Label N k → Matrix (Fin k → Fin N) (Fin k → Fin N) ℂ)\n    (E₀ : Matrix (Fin k → Fin N) (Fin k → Fin N) ℂ) : Prop :=\n  (∀ o, (F o).PosSemidef) ∧ (∑ o, F o) = 1 ∧\n  (∀ x, E x = inducedEffect F d (some x)) ∧ E₀ = inducedEffect F d none\n\n/-- The two branches of the proposed optimum on the range k ≤ N. -/\nnoncomputable def NoRepetitionSequenceUnambiguousDiscrimination.value (N k : ℕ) (s : ℝ) : ℝ :=\n  if k < N then (1 - s) ^ k else (1 - s) ^ (N - 1) * (1 + (N - 1 : ℕ) * s)\n\nopen NoRepetitionSequenceUnambiguousDiscrimination\n  (IsEquiangular productState IsUnambiguousMeasurement averageSuccess IsProductProtocol value)\n\n/-- Conjecture 14, equations (49) and (50), as an upper bound and local attainment. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N k : ℕ), 3 ≤ N → 2 ≤ k → k ≤ N →\n  ∀ s : ℝ, 0 < s → s < 1 →\n  ∀ ψ : Fin N → Fin N → ℂ, IsEquiangular ψ s →\n    (∀ E E₀, IsUnambiguousMeasurement (productState (k := k) ψ) E E₀ →\n      averageSuccess (productState (k := k) ψ) E ≤ value N k s) ∧\n    ∃ F d E E₀, IsProductProtocol (k := k) F d E E₀ ∧\n      IsUnambiguousMeasurement (productState (k := k) ψ) E E₀ ∧\n      averageSuccess (productState (k := k) ψ) E = value N k s\n",
+    "state": "preparing",
+    "target_digest": "b1436f324b61f207510b074ceb6acf3080bfb7f000b77b6e455048db4d88cbd2"
+  },
+  "target_id": "proposition"
+}
