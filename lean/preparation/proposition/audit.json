@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The choices N = 3, k = 2, and k = N are included. The overlap endpoints 0 and 1 and sequence length 1 fall outside this quantified domain.",
+      "clause": "parameters-and-states",
+      "conclusion": "The general measurement bound and an attaining protocol apply to each family satisfying these input conditions.",
+      "definitions": "The two conditions in IsEquiangular are the diagonal squared norm equation and the common real off-diagonal complex inner product equation.",
+      "dependencies": "Equation (39) supplies the state family and the bounds on N and k are those of Conjecture 14. The positive definite Gram matrix gives the linear independence specified before (39).",
+      "hypotheses": "The bounds are 3 ≤ N and 2 ≤ k ≤ N. The positive inner product must satisfy 0 < s < 1.",
+      "nonvacuity": "The Gram matrix (1−s)I+sJ is positive definite because its quadratic form is (1−s) times the squared norm plus s times the squared modulus of the coordinate sum. A Gram factorization realizes such a family in complex dimension N.",
+      "quantifiers": "The theorem quantifies over every pair of natural numbers N and k, every allowed real s, and every labelled family of local vectors.",
+      "scope_and_credit": "Credit for the ensemble and parameter range belongs to Murshid, Gupta, Russo, and Bandyopadhyay in the fixed 2026 source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = N every injective label list is a permutation. For k < N each ordered selection omits at least one label.",
+      "clause": "ordered-uniform-ensemble",
+      "conclusion": "The resulting states are the equally likely tensor products in the no-repetition ensemble E_{N,k}.",
+      "definitions": "Label N k is an ordered injective tuple. For each tensor coordinate, productState multiplies the corresponding coordinates of the selected local vectors.",
+      "dependencies": "Equations (39)–(41) define the state vectors, tensor ordering, prior and one-subsystem-per-party assignment. Equation (42) uses the same tensor convention.",
+      "hypotheses": "The family uses one shared collection of normalized states and a uniform prior over the ordered tuples with pairwise distinct labels.",
+      "nonvacuity": "The inequality k ≤ N supplies an increasing injection by using the first k labels. The averaging set is consequently nonempty.",
+      "quantifiers": "The state family runs over every injective function from Fin k to Fin N, and each position determines one party.",
+      "scope_and_credit": "The ensemble is the construction of Murshid, Gupta, Russo, and Bandyopadhyay in §5. Its prior gives the Finset.univ expectation in the Lean objective.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypothesis y ≠ x leaves the correct-label probability available for the objective. The inconclusive effect is included in positivity and completeness.",
+      "clause": "global-unambiguous-povm",
+      "conclusion": "The predicate describes precisely the allowed joint measurements for the upper bound and the induced measurement in the attainment clause.",
+      "definitions": "The effects E x and E₀ act on the tensor coordinate space. Their sum is identity and the wrong-label probability is the indicated quadratic form.",
+      "dependencies": "The trace form of Equation (26) equals the quadratic form on a pure input state. Equation (27) uses E₀ for the inconclusive outcome.",
+      "hypotheses": "IsUnambiguousMeasurement assumes positivity for every effect, completeness of the POVM and zero probability of reporting x on input y when y differs from x.",
+      "nonvacuity": "The measurement with all conclusive effects zero and E₀ equal to identity satisfies the feasibility conditions.",
+      "quantifiers": "Every conclusive effect is positive semidefinite. The zero-error equation ranges over every ordered pair of distinct input and output labels.",
+      "scope_and_credit": "The quantum measurement convention follows §4 of the paper. The quantifier over joint effects allows every POVM satisfying these conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same expectation applies to both k < N and k = N. The inadmissible empty label case k > N is excluded by the outer hypothesis.",
+      "clause": "uniform-success-objective",
+      "conclusion": "The real number averageSuccess is the weighted sum of correct-readout probabilities in Equation (28) for this uniform prior.",
+      "definitions": "The real part of the quadratic form is the correct-readout probability because positive semidefinite effects give real quadratic forms.",
+      "dependencies": "Equations (26) and (28) identify the efficiencies and their prior-weighted average. Equation (41) specializes those weights to the uniform prior.",
+      "hypotheses": "The input prior is uniform, each state is normalized, and the relevant measurements satisfy the positive and complete POVM conditions.",
+      "nonvacuity": "The bound k ≤ N gives at least one tuple, so the uniform average has a positive denominator. The all-inconclusive measurement gives a value of zero.",
+      "quantifiers": "Finset.univ.expect averages the correct conclusive probability over every label in the finite ordered tuple ensemble.",
+      "scope_and_credit": "The weighted success objective is from §4. The uniform weights originate in the ensemble of §5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Under k ≤ N the else branch is exactly k = N. At N = 3 and k = 2, the first branch specializes to the value proved in Lemma 12.",
+      "clause": "piecewise-optimal-value",
+      "conclusion": "The short-sequence value is (1−s)^k. The full-permutation value is (1−s)^(N−1) multiplied by 1+(N−1)s.",
+      "definitions": "The function value splits on the natural-number test k < N and coerces the nonnegative integer N−1 in the real multiplier of the full branch.",
+      "dependencies": "The display matches Equation (50). Equation (49) transfers this same optimal value to LOCC when the witnessing protocol is realized locally.",
+      "hypotheses": "The two branches use k ≤ N and N ≥ 3. The common overlap is a real number strictly between zero and one.",
+      "nonvacuity": "Both branches have positive values throughout 0 < s < 1. The existential measurement clause makes the displayed value an achieved probability.",
+      "quantifiers": "The value uses the parameters N, k and s for every ensemble in the quantified range of Conjecture 14.",
+      "scope_and_credit": "The four paper authors proposed the two-branch global value. Lemma 12 and Theorem 13 settle the bipartite base ensemble and §5.2 presents further evidence and local protocols.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal bound covers each of the partial and full sequence branches. It permits equality because the second conjunct supplies an optimizer.",
+      "clause": "joint-upper-bound",
+      "conclusion": "Every such measurement has average success at most the displayed value, supplying the upper half of the exact optimum in Equation (50).",
+      "definitions": "IsUnambiguousMeasurement is joint POVM feasibility and averageSuccess is the uniform average of its correct conclusive outcomes.",
+      "dependencies": "The paper defines the joint optimum in Equation (28). Bounding all feasible values and providing a witness at the bound proves an exact maximum.",
+      "hypotheses": "The upper bound assumes the full source ensemble hypotheses and only the unambiguous POVM conditions on the candidate measurement.",
+      "nonvacuity": "An all-inconclusive joint measurement is feasible for every admissible ensemble. The local-attainment conjunct supplies a feasible measurement at the proposed value.",
+      "quantifiers": "For each admissible state family, the first conjunct ranges over all pairs of conclusive-effect family and inconclusive effect.",
+      "scope_and_credit": "The global formula is conjectured in Equation (50). The fixed TrureTuring declaration proves the general bound, and the source paper proves the bipartite case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a partial sequence, the registered witness uses all-conclusive outcomes. For a permutation, it also uses one inconclusive outcome because the missing label is unique.",
+      "clause": "local-attainment",
+      "conclusion": "The product protocol attains the same value exactly. Local measurement and communication of outcome labels to apply d implement this protocol by LOCC, giving Equation (49) together with the joint bound.",
+      "definitions": "The option-valued outcomes give one slot per local label plus an inconclusive slot. The rule d groups outcome tuples, and inducedEffect sums their tensor product effects.",
+      "dependencies": "Section 5.2 and the p. 16 discussion motivate the local construction. Lean proves the product witness, and its LOCC realization follows by exchanging the local outcomes and evaluating d.",
+      "hypotheses": "The same positive and complete POVM F is applied at each position. The induced joint effects must themselves satisfy the full unambiguous measurement predicate.",
+      "nonvacuity": "The existential statement delivers a feasible unambiguous measurement and an equality of success values in both branches, beyond the always-feasible inconclusive measurement.",
+      "quantifiers": "After fixing an admissible ensemble, Lean asserts existence of one local F, a deterministic map d, and the induced global effects E and E₀.",
+      "scope_and_credit": "The manuscript makes a concrete attaining implementation explicit for the unambiguous clauses of Conjecture 14. The general joint bound and product witness are credited to the fixed TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a37be92c22d917a278df90f4e01326f51cf13c9584704a86b025e98c0ca143cf",
+  "repository": "lean4human/L4H-20261210-024542-F4B2-NoRepetitionSequenceUnambiguousDiscrimination",
+  "reviewer_operation": "site-review-gB_8XZF0urQztTxfcLnh-QdLONeE7EGEexAhy1vH1Hs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The checked clauses cover all state and measurement hypotheses in Equations (26)–(28) and (39)–(41), the exact two-branch success value in Equation (50), and the upper bound and attaining LOCC implementation that together imply Equation (49). Every clause is anchored to the frozen manuscript and target. Equation (48) concerns minimum-error discrimination and remains a separate obligation. The general claim remains a conjecture in the fixed paper, which proves the bipartite special case and exhibits the local construction.",
+  "source_digest": "431f11fc582c67f8f032cb02de8c8e1c785663ce6fb670ac3c8a5a62c07e2f0a",
+  "target_id": "proposition"
+}
