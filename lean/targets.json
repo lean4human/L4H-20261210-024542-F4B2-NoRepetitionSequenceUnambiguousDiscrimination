@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-024542-F4B2-NoRepetitionSequenceUnambiguousDiscrimination",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N\\ge 3$, $2\\le k\\le N$, and let $s\\in(0,1)$ be real. Take unit vectors $\\psi_1,\\ldots,\\psi_N\\in\\mathbb C^N$ with $\\langle\\psi_i,\\psi_j\\rangle=s$ whenever $i\\ne j$. For each ordered $k$-tuple $x=(x_1,\\ldots,x_k)$ of distinct labels, set $\\phi_x=\\psi_{x_1}\\otimes\\cdots\\otimes\\psi_{x_k}$. The ensemble $\\mathcal E_{N,k}$ assigns these tuples equal prior probabilities. Party $j$ receives the $j$th subsystem.\n\nAn unambiguous measurement has positive semidefinite effects $E_x$ for the conclusive outputs and $E_0$ for the inconclusive output, all summing to the identity. For different tuples $x$ and $y$, the probability $\\langle\\phi_y,E_x\\phi_y\\rangle$ of reporting $x$ on input $y$ is zero. Its success probability is the uniform average of $\\langle\\phi_x,E_x\\phi_x\\rangle$ over all $x$.\n\nShow that the optimal unambiguous success probability is the same for unrestricted joint measurements and for measurements implementable by local operations and classical communication (LOCC), with value\n\n$$\nv(N,k,s)=\n\\begin{cases}\n(1-s)^k, & k<N,\\\\\n(1-s)^{N-1}\\bigl(1+(N-1)s\\bigr), & k=N.\n\\end{cases}\n$$\n\nSpecifically, show that every unambiguous joint measurement has average success at most $v(N,k,s)$ and that the value is attained by applying the same local positive operator-valued measure (POVM) at each position and combining the outcomes with a deterministic classical rule. The local POVM has an outcome for each label and an inconclusive outcome. The rule returns a tuple of distinct labels or an inconclusive output.",
+          "title": "Optimal unambiguous discrimination of quantum state sequences without repetition (Conjecture 14)",
+          "value": "For ensembles whose local labels are correlated by the distinctness constraint, the conjecture determines whether joint measurements can improve unambiguous discrimination and gives the exact optimum for both partial sequences and full permutations."
+        },
+        "zh": {
+          "statement": "设 $N\\ge 3$、$2\\le k\\le N$，且 $s\\in(0,1)$ 为实数。取单位向量 $\\psi_1,\\ldots,\\psi_N\\in\\mathbb C^N$，使得 $i\\ne j$ 时 $\\langle\\psi_i,\\psi_j\\rangle=s$。对每个标签互异的有序 $k$ 元组 $x=(x_1,\\ldots,x_k)$，令 $\\phi_x=\\psi_{x_1}\\otimes\\cdots\\otimes\\psi_{x_k}$。态系综 $\\mathcal E_{N,k}$ 对所有这些元组赋予相同的先验概率。第 $j$ 方持有第 $j$ 个子系统。\n\n无歧义测量由对应各个确定输出的半正定效应算子 $E_x$ 和对应不确定输出的半正定效应算子 $E_0$ 组成，所有算子之和为恒等算子。若元组 $x$ 与 $y$ 不同，则输入 $y$ 时报告 $x$ 的概率 $\\langle\\phi_y,E_x\\phi_y\\rangle$ 为零。测量的成功概率是 $\\langle\\phi_x,E_x\\phi_x\\rangle$ 对所有 $x$ 的均匀平均。\n\n证明在无歧义判别中，不受限制的联合测量与局部操作和经典通信（LOCC）可实施的测量所能达到的最优成功概率均为\n\n$$\nv(N,k,s)=\n\\begin{cases}\n(1-s)^k, & k<N,\\\\\n(1-s)^{N-1}\\bigl(1+(N-1)s\\bigr), & k=N.\n\\end{cases}\n$$\n\n具体地，证明每个无歧义联合测量的平均成功概率至多为 $v(N,k,s)$，并证明在各位置施行同一个局部正算子值测度（POVM），再用确定性的经典规则处理测量结果，可以达到该值。该局部测量对每个标签各有一个结果，另有一个不确定结果。经典规则输出一个标签互异的元组或不确定结果。",
+          "title": "无重复量子态序列的最优无歧义判别（猜想 14）",
+          "value": "标签互异的约束使各位置的局部标签相关。此猜想确定联合测量能否提高无歧义判别的成功概率，并分别给出部分序列与全排列的精确最优值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shayeef Murshid",
+          "Tathagata Gupta",
+          "Vincent Russo",
+          "Somshubhro Bandyopadhyay"
+        ],
+        "locator": "§5.3, Conjecture 14, equations (49)–(50), printed p. 15. The equality of local and global optima for unambiguous discrimination and the two-branch formula for their value.",
+        "path": "README.md",
+        "prior_credit": "Gupta, Murshid, and Bandyopadhyay asked about the advantage of collective unambiguous measurements in the no-repetition setting in arXiv:2402.06365v2. Murshid, Gupta, Russo, and Bandyopadhyay prove the (N,k) = (3,2) case in Lemma 12 and Theorem 13, and §5.2 reports numerical spectra for three further cases and describes local attainment for full permutations. TrureTuring contributors prove the general joint upper bound and product-protocol attainment in the fixed Lean declaration cited below.",
+        "revision": "26cb6ca9ad3062f940634463c43330e62e373491",
+        "sha256": "431f11fc582c67f8f032cb02de8c8e1c785663ce6fb670ac3c8a5a62c07e2f0a"
+      },
+      "state": "preparing",
+      "target_digest": "b1436f324b61f207510b074ceb6acf3080bfb7f000b77b6e455048db4d88cbd2"
+    }
+  }
 }
