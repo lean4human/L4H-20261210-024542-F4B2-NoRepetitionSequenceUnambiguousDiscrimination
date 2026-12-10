@@ -24,6 +24,30 @@
           "value": "标签互异的约束使各位置的局部标签相关。此猜想确定联合测量能否提高无歧义判别的成功概率，并分别给出部分序列与全排列的精确最优值。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower limits N = 3 and k = 2 are included. At k = N the witness is a full-permutation protocol and uses the second branch of Equation (50). The domain uses strict overlap bounds.",
+        "correspondence": {
+          "conclusion": "A universal upper bound on unambiguous joint success and an unambiguous product witness attaining the bound give both optimal values and their equality.",
+          "correspondence": "Deterministic processing of the same local POVM outcomes is an LOCC implementation of the induced effects. Every such protocol is an allowed joint measurement, so the joint upper bound and local witness prove the source equality.",
+          "definitions": "Equations (39)–(41) give the unit equal-overlap states, all ordered distinct-label tensor products and the uniform prior. Equations (26)–(28) give zero-error POVM feasibility and the success objective.",
+          "hypotheses": "The target requires natural numbers N ≥ 3 and 2 ≤ k ≤ N, a real overlap 0 < s < 1, normalized local vectors in complex dimension N and one common off-diagonal inner product.",
+          "reviewer": "site-review-gB_8XZF0urQztTxfcLnh-QdLONeE7EGEexAhy1vH1Hs",
+          "scope": "The frozen target covers only the unambiguous part of Conjecture 14 and states an explicit attaining protocol. The minimum-error inequality in Equation (48) is a separate clause.",
+          "source_statement": "The frozen statement records the unambiguous equality and the exact success value of Conjecture 14, Equations (49)–(50) on printed page 15."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite expectations, matrices and positivity. The source correspondence uses Equations (26)–(28), (39)–(41) and (49)–(50), and the product protocol interpretation from the local measurements discussed in §5.2 and §6.",
+        "domains": "Fin k and Fin N index the ordered positions and local labels. Fin k → Fin N indexes the tensor coordinate basis, and injective functions index hypotheses and conclusive outputs.",
+        "evidence": {
+          "audit_sha256": "5eeecbcb81b11d6b5ff615d108085a936cedefe17c7468c0429482417e36b9b6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a37be92c22d917a278df90f4e01326f51cf13c9584704a86b025e98c0ca143cf"
+        },
+        "nonvacuity": "The Gram matrix is positive definite for 0 < s < 1 and realizes the local vectors. The bound k ≤ N makes the label set nonempty. The identity as the inconclusive effect provides a feasible joint measurement.",
+        "preparer": "site-publication-26cb6ca9ad3062f940634463c43330e62e373491",
+        "reviewer": "site-review-gB_8XZF0urQztTxfcLnh-QdLONeE7EGEexAhy1vH1Hs",
+        "source_sha256": "431f11fc582c67f8f032cb02de8c8e1c785663ce6fb670ac3c8a5a62c07e2f0a",
+        "target_digest": "b1436f324b61f207510b074ceb6acf3080bfb7f000b77b6e455048db4d88cbd2"
+      },
       "source": {
         "authors": [
           "Shayeef Murshid",
@@ -37,7 +61,7 @@
         "revision": "26cb6ca9ad3062f940634463c43330e62e373491",
         "sha256": "431f11fc582c67f8f032cb02de8c8e1c785663ce6fb670ac3c8a5a62c07e2f0a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b1436f324b61f207510b074ceb6acf3080bfb7f000b77b6e455048db4d88cbd2"
     }
   }
